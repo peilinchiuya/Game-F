@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>智慧護理戰情中心</title>
+<style>
+:root{--bg:#081d22;--p:#123139;--p2:#0c272d;--line:#31565b;--mint:#a4e5c9;--cream:#f5f1e7;--muted:#adc3be;--gold:#efd28e;--red:#f0a097}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#1b4650,#081d22 48%);color:var(--cream);font-family:Arial,"Noto Sans TC",sans-serif}header{padding:22px 4vw;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.brand{color:var(--mint);font-size:11px;letter-spacing:3px}.title{font-size:30px;font-weight:800;margin:7px 0}.sub,.muted{color:var(--muted);font-size:12px;line-height:1.7}.badge{border:1px solid #548176;border-radius:30px;padding:9px 14px;color:var(--mint);font-size:11px}main{max-width:1400px;margin:auto;padding:24px 3vw 45px}.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.step{border:1px solid var(--line);border-radius:20px;padding:8px 12px;font-size:12px;color:var(--muted)}.step.active{border-color:var(--mint);background:#1b4842;color:white}.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);gap:17px}.panel{background:linear-gradient(145deg,#153941,#0d292f);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 12px 30px #0002}h2{font-size:17px;margin:0 0 6px}h3{font-size:14px;margin:18px 0 8px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;font-weight:700;font-size:12px}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:var(--mint);color:#09272b}.secondary{background:#285158;color:white;border:1px solid #50747a}.ghost{background:transparent;color:var(--mint);border:1px solid #548176}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.stat{background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:11px}.stat b{display:block;font-size:20px;color:var(--mint)}.stat span{font-size:10px;color:var(--muted)}.shiftgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.shift{background:var(--p2);border:1px solid var(--line);border-radius:11px;padding:11px;min-width:0}.shifthead{font-size:12px;font-weight:bold;margin-bottom:8px}.shifthead small{display:block;color:var(--muted);font-size:10px;font-weight:normal;margin-top:3px}.slot{margin:6px 0}.slot label{display:block;font-size:10px;color:var(--muted);margin-bottom:3px}.slot select{width:100%;padding:7px 4px;border-radius:6px;background:#183c43;color:white;border:1px solid #426970;font-size:11px}.status,.result{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--p2);font-size:12px;line-height:1.7;margin-top:12px}.status.ok,.result.success{border-color:#58a47d}.status.bad,.result.fail{border-color:#b96c62}.status.warn{border-color:#9b824a}.roster{display:grid;gap:7px;margin-top:12px}.person{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px;background:var(--p2);border:1px solid var(--line);border-radius:9px}.person b{font-size:11px}.person small{display:block;font-size:10px;color:var(--muted);margin-top:3px}.tag{font-size:9px;color:var(--mint);border:1px solid #52786f;border-radius:20px;padding:4px 6px;white-space:nowrap}.hidden{display:none!important}.eventcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.eventcard{display:block;text-align:left;width:100%;background:var(--p2);color:var(--cream);border:1px solid var(--line);border-radius:11px;padding:12px}.eventcard b{display:block;font-size:12px;margin-bottom:5px}.eventcard small{font-size:10px;color:var(--muted);line-height:1.5}.eventcard.selected{border:2px solid var(--mint);background:#1b4842}.eventhead{display:flex;justify-content:space-between;gap:10px}.counter{font-size:11px;color:var(--mint)}footer{text-align:center;padding:18px;color:#829d98;font-size:10px;line-height:1.6}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.shiftgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.shiftgrid,.eventcards{grid-template-columns:1fr}.panel{padding:14px}.title{font-size:24px}}
+
+.alertbar{display:flex;align-items:center;gap:10px;padding:12px 15px;margin-bottom:18px;border:1px solid #426b69;border-radius:12px;background:#102e33;color:var(--mint);font-size:12px;transition:.25s}.alertbar.alerting{border-color:#e58d75;background:#3b2528;color:#ffd1bd;animation:alertFlash 1s infinite alternate}.pulse{width:9px;height:9px;border-radius:50%;background:#78c6a5;box-shadow:0 0 0 5px #78c6a522}.alerting .pulse{background:#ff806b;box-shadow:0 0 0 5px #ff806b33;animation:pulse 1s infinite}.alertbar span:last-child{color:inherit;opacity:.9}@keyframes alertFlash{to{box-shadow:0 0 22px #ff806b30}}@keyframes pulse{50%{transform:scale(1.3)}}
+.crewStage{margin:14px 0;padding:14px;background:linear-gradient(120deg,#0b242b,#173e45);border:1px solid #355a61;border-radius:13px;overflow:hidden}.crewIntro{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--mint);font-size:12px}.crewIntro small{color:var(--muted)}.crewActors{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap;padding-top:10px}.actor{min-width:90px;text-align:center;display:grid;gap:4px;font-size:10px;color:var(--cream)}.actor small{color:var(--muted)}.nurse{font-size:36px;display:inline-block;animation:idleBob 2.3s ease-in-out infinite}.nurse2{animation-delay:.35s}.nurse3{animation-delay:.7s}.nurse4{animation-delay:1s}@keyframes idleBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.eventClock{display:flex;align-items:center;gap:16px;padding:12px 15px;background:#0a2329;border:1px solid #42666c;border-radius:12px;margin:12px 0}.eventClock>div:first-child{min-width:60px;text-align:center}.eventClock small{display:block;font-size:9px;color:var(--muted)}.eventClock b{font-size:28px;color:var(--mint);display:block;line-height:1.1}.eventClock.urgent b{color:#ff9380}.clockTrack{height:8px;background:#28444a;border-radius:10px;flex:1;overflow:hidden}.clockTrack span{height:100%;width:100%;display:block;background:linear-gradient(90deg,#79c9a4,#e9c77d,#e98879);border-radius:10px;transition:width 1s linear}.eventStage{height:135px;position:relative;margin:14px 0;border-radius:12px;border:1px solid #345a61;background:linear-gradient(90deg,#0b262d,#173c44,#0b262d);overflow:hidden;display:flex;align-items:flex-end;justify-content:space-around}.stagePulse{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#66c9a31c,transparent 55%)}.stageNurse{font-size:54px;position:relative;animation:walkBounce 1.4s infinite;filter:drop-shadow(0 4px 4px #0005)}.stageNurse2{animation-delay:.2s}.stageNurse3{animation-delay:.4s}.stageCaption{position:absolute;bottom:8px;left:12px;font-size:10px;color:#a7d9c4;letter-spacing:1px}@keyframes walkBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}.eventStage.alertMode{border-color:#c87968;background:linear-gradient(90deg,#38262a,#52353a,#38262a)}.alertMode .stagePulse{background:radial-gradient(circle at 50% 50%,#ff806b30,transparent 58%)}.eventcard.selected{transform:translateY(-2px);box-shadow:0 0 14px #a4e5c930}.eventcard{transition:.15s}.result{animation:resultIn .3s ease-out}@keyframes resultIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:600px){.eventClock{gap:9px}.eventClock .muted{font-size:9px}.crewActors{justify-content:center}.actor{min-width:65px}}
+
+/* Tablet landscape expo layout: schedule and roster remain side-by-side */
+@media (orientation:landscape) and (min-width:700px){
+  main{max-width:1600px;padding:14px 2vw 22px}
+  header{padding:14px 2vw}
+  .title{font-size:25px;margin:4px 0}
+  .steps{margin-bottom:10px}
+  .grid{grid-template-columns:minmax(0,1fr) minmax(250px,300px);gap:12px;align-items:start}
+  #scheduleView .grid> .panel:first-child{min-width:0;padding:14px}
+  #scheduleView aside.panel{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;padding:13px}
+  .roster{gap:5px;margin-top:9px}
+  .person{padding:7px;gap:5px}
+  .person b{font-size:10px}
+  .person small{font-size:9px;line-height:1.35}
+  .tag{font-size:8px;padding:3px 5px}
+  .toolbar{margin:10px 0}
+  .stats{margin:10px 0;gap:6px}
+  .stat{padding:8px}
+  .stat b{font-size:17px}
+  .shiftgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .shift{padding:9px}
+  .slot select{font-size:10px;padding:6px 3px}
+  .crewStage{padding:9px;margin:10px 0}
+  .crewActors{padding-top:6px;gap:6px}
+  .actor{min-width:65px}
+  .nurse{font-size:29px}
+}
+@media (orientation:landscape) and (min-width:1050px){
+  .shiftgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #scheduleView .grid{grid-template-columns:minmax(0,1fr) 320px}
+}
+@media (orientation:landscape) and (min-width:700px) and (max-width:900px){
+  #scheduleView .grid{grid-template-columns:minmax(0,1fr) 250px}
+  .shiftgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .panel{padding:12px}
+  .person{align-items:flex-start}
+}
+</style></head><body>
+<header><div><div class="brand">MILITARY GENERAL HOSPITAL · SMART HR</div><div class="title">智慧護理戰情中心</div><div class="sub">NURSING COMMAND CENTER｜排班決策與突發應變模擬</div></div><div class="badge">EXPO INTERACTIVE EXPERIENCE</div></header>
+<main><div class="alertbar" id="alertbar"><span class="pulse"></span><b>戰情中心待命</b><span id="alertText">人力配置完成後，將啟動突發事件模擬。</span></div><div class="steps"><span class="step active" id="step1">01｜人力排班</span><span class="step" id="step2">02｜突發應變</span><span class="step" id="step3">03｜任務成果</span><span class="counter" id="timer" style="margin:auto 0 auto auto">體驗時間 02:00</span></div>
+<section id="scheduleView"><div class="grid"><div class="panel"><h2>班表配置中心</h2><div class="muted">依各班需求配置人力。可自行排班，或使用規則式智慧建議後再檢核。</div>
+<div class="toolbar"><button class="primary" id="autoBtn">✦ 規則式智慧建議</button><button class="secondary" id="checkBtn">檢核班表</button><button class="ghost" id="clearBtn">清空班表</button></div>
+<div class="stats"><div class="stat"><b id="filled">0 / 18</b><span>已配置人次</span></div><div class="stat"><b id="valid">0 / 6</b><span>達標班次</span></div><div class="stat"><b id="warnings">0</b><span>提醒事項</span></div></div>
+<div class="shiftgrid" id="shiftGrid"></div><div class="crewStage" id="crewStage"><div class="crewIntro"><b>護理團隊動態</b><small>人力配置中｜角色持續待命</small></div><div class="crewActors"><div class="actor"><span class="nurse">👩🏻‍⚕️</span><b>護理師 A</b><small>病房巡視</small></div><div class="actor"><span class="nurse nurse2">👩🏽‍⚕️</span><b>護理師 B</b><small>交班準備</small></div><div class="actor"><span class="nurse nurse3">👨🏻‍⚕️</span><b>護理師 C</b><small>待命支援</small></div><div class="actor"><span class="nurse nurse4">👩🏻‍⚕️</span><b>護理師 D</b><small>照護紀錄</small></div></div></div><div class="status" id="scheduleStatus">請開始配置班表。每班須符合最低人力、資深人員及指定專長條件。</div>
+<div class="toolbar"><button class="primary" id="startEvents" disabled>完成排班，進入突發事件 →</button></div></div>
+<aside class="panel"><h2>護理人力名冊</h2><div class="muted">人員皆為虛擬資料。核定休假不可排班；希望休假列為提醒。</div><div class="roster" id="roster"></div></aside></div></section>
+<section id="eventView" class="hidden"><div class="panel"><div class="eventhead"><div><h2 id="eventTitle">突發事件應變</h2><div class="muted" id="eventDesc"></div></div><span class="counter" id="eventProgress"></span></div><div class="eventClock"><div><small>決策倒數</small><b id="eventClock">25</b><small>SEC</small></div><div class="clockTrack"><span id="clockFill"></span></div><div class="muted">倒數結束將自動記錄本題未完成</div></div><div class="status warn" id="scenario"></div><div class="eventStage" id="eventStage"><div class="stagePulse"></div><div class="stageNurse">👩🏻‍⚕️</div><div class="stageNurse stageNurse2">👨🏻‍⚕️</div><div class="stageNurse stageNurse3">👩🏽‍⚕️</div><div class="stageCaption" id="stageCaption">指揮中心：等待事件指令</div></div><h3>選擇應變人員</h3><div class="muted" id="hint"></div><div class="eventcards" id="peopleCards"></div><div class="toolbar"><button class="primary" id="confirm" disabled>確認應變</button><button class="secondary" id="resetPick">重新選擇</button><button class="ghost hidden" id="next">下一個事件 →</button></div><div class="result hidden" id="eventResult"></div></div></section>
+<section id="finalView" class="hidden"><div class="panel"><h2>任務成果報告</h2><div class="muted">本次排班與突發事件模擬已完成。</div><div class="stats"><div class="stat"><b id="score">0</b><span>應變得分</span></div><div class="stat"><b id="pass">0 / 3</b><span>成功事件</span></div><div class="stat"><b id="finalValid">0 / 6</b><span>合格班次</span></div></div><div class="result success" id="finalText"></div><div class="toolbar"><button class="primary" id="restart">重新開始體驗</button></div></div></section></main>
+<footer>本互動為人力資源資訊系統情境展示，所有人員、班表及規則均為模擬資料，不代表正式臨床標準、法規解釋或三軍總醫院現行排班規範。</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const staff=[
+['n1','林怡君',1,['急重症','帶新人'],[],['D2']],['n2','陳雅雯',1,['急診照護','帶新人'],[],[]],['n3','黃詩涵',1,['感染管制'],[],[]],
+['n4','張育瑄',0,['感染管制'],[],['N1']],['n5','吳佩珊',0,['急重症'],[],[]],['n6','蔡佳蓉',0,['急診照護'],[],[]],
+['n7','李欣怡',0,['感染管制'],[],[]],['n8','王思妤',0,['急重症'],[],[]],['n9','周心瑜',0,['急診照護','帶新人'],[],[]],
+['n10','許庭瑜',0,['一般照護'],['E2'],[]],['n11','郭品妍',0,['一般照護'],[],[]],['n12','鄭婉婷',0,['一般照護'],[],[]],['n13','備援護理師',1,['急重症','感染管制'],[],[]]
+].map(a=>({id:a[0],name:a[1],senior:!!a[2],skills:a[3],leave:a[4],pref:a[5]}));
+const shifts=[
+['D1',1,'白班','07:00–15:00',7,15,4,'急重症'],['E1',1,'小夜班','15:00–23:00',15,23,3,'急診照護'],['N1',1,'大夜班','23:00–07:00',23,31,2,'感染管制'],
+['D2',2,'白班','07:00–15:00',31,39,4,'急重症'],['E2',2,'小夜班','15:00–23:00',39,47,3,'急診照護'],['N2',2,'大夜班','23:00–07:00',47,55,2,'感染管制']
+].map(a=>({id:a[0],day:a[1],name:a[2],time:a[3],start:a[4],end:a[5],min:a[6],skill:a[7]}));
+let plan={},events=[],idx=0,picked=new Set(),score=0,passed=0,seconds=120,eventSeconds=25,eventTick=null,eventStart=0,timeBonus=0;
+function init(){shifts.forEach(s=>plan[s.id]=Array(s.min).fill(''))}
+const getN=id=>staff.find(n=>n.id===id);
+const rosterFor=sid=>(plan[sid]||[]).filter(Boolean).map(getN).filter(Boolean);
+const assignments=id=>shifts.filter(s=>(plan[s.id]||[]).includes(id));
+function renderRoster(){$('roster').innerHTML=staff.map(n=>`<div class="person"><div><b>${n.name}${n.senior?' ★':''}</b><small>${n.skills.join('、')}${n.leave.length?'｜核定休假 '+n.leave.join('、'):''}${n.pref.length?'｜希望休 '+n.pref.join('、'):''}</small></div><span class="tag">${n.senior?'資深':'一般'}${n.id==='n13'?'｜備援':''}</span></div>`).join('')}
+function validate(){
+let errors=[],warn=[],valid=0;
+for(const s of shifts){let ids=(plan[s.id]||[]).filter(Boolean),ns=ids.map(getN),uniq=new Set(ids);
+if(ids.length!==uniq.size)errors.push(`${s.id} 有重複人員`);
+if(ids.length<s.min)errors.push(`${s.id} 人力不足 ${ids.length}/${s.min}`);
+if(!ns.some(n=>n.senior))errors.push(`${s.id} 缺少資深護理師`);
+if(!ns.some(n=>n.skills.includes(s.skill)))errors.push(`${s.id} 缺少「${s.skill}」專長`);
+if(ns.some(n=>n.leave.includes(s.id)))errors.push(`${s.id} 指派核定休假人員`);
+if(ns.some(n=>n.pref.includes(s.id)))warn.push(`${s.id} 有希望休假提醒`);
+if(ids.length>=s.min&&ids.length===uniq.size&&ns.some(n=>n.senior)&&ns.some(n=>n.skills.includes(s.skill))&&!ns.some(n=>n.leave.includes(s.id)))valid++;
+}
+for(const n of staff){let a=assignments(n.id).sort((x,y)=>x.start-y.start);for(let i=1;i<a.length;i++){let gap=a[i].start-a[i-1].end;if(gap<11)errors.push(`${n.name} ${a[i-1].id} 至 ${a[i].id} 休息僅 ${gap} 小時`)}}
+return {errors:[...new Set(errors)],warn:[...new Set(warn)],valid}
+}
+function updateStats(){let count=shifts.reduce((a,s)=>a+(plan[s.id]||[]).filter(Boolean).length,0),v=validate();$('filled').textContent=count+' / 18';$('valid').textContent=v.valid+' / 6';$('warnings').textContent=v.warn.length;$('startEvents').disabled=v.errors.length>0}
+function renderShifts(){
+$('shiftGrid').innerHTML=shifts.map(s=>`<div class="shift"><div class="shifthead">第 ${s.day} 天｜${s.name}<small>${s.time}</small></div>${Array.from({length:Math.max(s.min,(plan[s.id]||[]).length)},(_,i)=>`<div class="slot"><label>人員 ${i+1}${i<s.min?'（必要）':'（增援）'}</label><select data-sid="${s.id}" data-i="${i}"><option value="">尚未指派</option>${staff.map(n=>`<option value="${n.id}" ${(plan[s.id]||[])[i]===n.id?'selected':''}>${n.name}${n.senior?' ★':''}</option>`).join('')}</select></div>`).join('')}<div class="muted">最低 ${s.min} 人｜必備 ${s.skill}</div></div>`).join('');
+document.querySelectorAll('select[data-sid]').forEach(el=>el.addEventListener('change',e=>{let sid=e.target.dataset.sid,i=+e.target.dataset.i;while(plan[sid].length<=i)plan[sid].push('');plan[sid][i]=e.target.value;while(plan[sid].length&&!plan[sid][plan[sid].length-1])plan[sid].pop();renderShifts();$('scheduleStatus').className='status';$('scheduleStatus').textContent='班表已更新，請執行檢核。'}));updateStats()
+}
+function check(){let v=validate(),box=$('scheduleStatus');if(v.errors.length){box.className='status bad';box.innerHTML='<b>尚未通過檢核</b><br>'+v.errors.map(x=>'• '+x).join('<br>')}else{box.className=v.warn.length?'status warn':'status ok';box.innerHTML='<b>班表檢核通過</b><br>六個班次均符合最低人力、資深人員、專長及 11 小時休息間隔。'+(v.warn.length?'<br>提醒：'+v.warn.join('；'):'')}updateStats()}
+function autoPlan(){init();let a={D1:['n1','n5','n8','n10'],E1:['n2','n6','n9'],N1:['n3','n4'],D2:['n1','n5','n8','n11'],E2:['n2','n6','n9'],N2:['n3','n7']};Object.keys(a).forEach(k=>plan[k]=a[k]);renderShifts();check()}
+function clearPlan(){init();renderShifts();$('scheduleStatus').className='status';$('scheduleStatus').textContent='班表已清空，請重新配置。'}
+const quickRounds=[
+ {title:'第一關｜臨時缺勤',desc:'夜班交接前，急診一名護理師臨時病假。請派遣 1 名具急診照護或急重症能力的人員，並保留原單位基本人力。',time:25,needs:[{unit:'急診',skill:['急診照護','急重症'],count:1,priority:3}]},
+ {title:'第二關｜雙線需求',desc:'急診收治量上升，同時加護單位需要感染管制支援。你只有有限人力，必須同時完成兩項需求。',time:30,needs:[{unit:'急診',skill:['急重症','急診照護'],count:1,priority:3},{unit:'加護單位',skill:['感染管制'],count:1,priority:3}]},
+ {title:'最終關｜全院紅色警戒',desc:'急診需 2 名支援、加護單位需 1 名感染管制人員、一般病房需 1 名一般照護人員。人力有限，請優先滿足高風險需求，並避免抽調後原單位失去基本配置。',time:35,needs:[{unit:'急診',skill:['急重症','急診照護'],count:2,priority:3},{unit:'加護單位',skill:['感染管制'],count:1,priority:3},{unit:'一般病房',skill:['一般照護'],count:1,priority:1}]}
+];
+let round=0,roundClock=null,roundLeft=25,roundStarted=0,allocations={},roundScores=[],totalScore=0,roundDone=false,advancing=false;
+function showQuickRound(){
+ if(round>=quickRounds.length){finishQuick();return}
+ const q=quickRounds[round];roundLeft=q.time;allocations={};roundDone=false;advancing=false;
+ // eventView 的 panel 會在每關重繪；不可再操作初始模板中已被替換掉的 eventTitle/eventDesc/eventProgress。
+ $('eventView').querySelector('.panel').innerHTML=`<div class="eventhead"><div><h2>${q.title}</h2><div class="muted">${q.desc}</div></div><span class="counter">關卡 ${round+1}/3</span></div>
+ <div class="eventClock"><div><small>剩餘時間</small><b id="quickClock">${roundLeft}</b><small>SEC</small></div><div class="clockTrack"><span id="quickFill" style="width:100%"></span></div><div class="muted">時間到將自動結算</div></div>
+ <div class="eventStage alertMode"><div class="stagePulse"></div><div class="stageNurse">🚑</div><div class="stageNurse stageNurse2">🏥</div><div class="stageNurse stageNurse3">👩🏻‍⚕️</div><div class="stageCaption">LIVE COMMAND｜同步人力需求</div></div>
+ <div class="stats">${q.needs.map((n,i)=>`<div class="stat"><b>${n.count}</b><span>${n.unit}｜需求人數</span></div>`).join('')}</div>
+ <div class="muted" style="margin:8px 0 12px">直接在各單位選擇派遣人員。每人只能派遣一次；紅色警示代表專長不符或可能影響原單位安全。</div>
+ <div id="quickNeeds" class="shiftgrid">${q.needs.map((n,i)=>`<div class="shift"><div class="shifthead">${n.unit}<small>需求：${n.skill.join('／')} × ${n.count}</small></div>${Array.from({length:n.count},(_,j)=>`<div class="slot"><label>支援人員 ${j+1}</label><select data-need="${i}" data-slot="${j}"><option value="">選擇人員</option>${staff.map(x=>`<option value="${x.id}">${x.name}${x.senior?' ★':''}｜${x.skills.join('、')}</option>`).join('')}</select></div>`).join('')}<div class="muted" id="needStatus${i}">尚未配置</div></div>`).join('')}</div>
+ <div class="status" id="quickFeedback">請完成所有需求配置，再確認派遣。策略重點：優先處理高風險照護需求。</div>
+ <div class="toolbar"><button class="primary" id="quickSubmit">確認全院調度</button><button class="secondary" id="quickAuto">清除選擇</button></div>`;
+ $('alertbar').classList.add('alerting');$('alertText').textContent='多單位人力需求啟動，請立即進行調度。';
+ document.querySelectorAll('#quickNeeds select').forEach(el=>el.addEventListener('change',updateQuickPreview));
+ updateQuickPreview();
+ $('quickAuto').onclick=()=>{document.querySelectorAll('#quickNeeds select').forEach(x=>x.value='');updateQuickPreview()};
+ $('quickSubmit').onclick=()=>resolveQuick(false);
+ if(roundClock){clearInterval(roundClock);roundClock=null;}
+ roundStarted=Date.now();
+ const deadline=roundStarted+q.time*1000;
+ const tick=()=>{
+   if(roundDone){if(roundClock){clearInterval(roundClock);roundClock=null;}return;}
+   roundLeft=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+   const c=$('quickClock'),f=$('quickFill');
+   if(c)c.textContent=String(roundLeft);
+   if(f)f.style.width=(roundLeft/q.time*100)+'%';
+   if(roundLeft<=0){if(roundClock){clearInterval(roundClock);roundClock=null;}resolveQuick(true);}
+ };
+ tick();
+ if(!roundDone)roundClock=setInterval(tick,200);
+}
+function updateQuickPreview(){
+ const q=quickRounds[round],used=[...document.querySelectorAll('#quickNeeds select')].map(x=>x.value).filter(Boolean);
+ document.querySelectorAll('#quickNeeds select').forEach(el=>{let current=el.value;[...el.options].forEach(o=>{if(o.value)o.disabled=(used.includes(o.value)&&o.value!==current)})});
+ q.needs.forEach((n,i)=>{let vals=[...document.querySelectorAll(`[data-need="${i}"]`)].map(x=>x.value).filter(Boolean);let box=$('needStatus'+i);if(box)box.textContent=`已配置 ${vals.length}/${n.count}`});
+ const all=[...document.querySelectorAll('#quickNeeds select')].every(x=>x.value);$('quickSubmit').disabled=!all;
+}
+function resolveQuick(timeout){
+ if(roundDone)return;roundDone=true;if(roundClock){clearInterval(roundClock);roundClock=null}
+ const q=quickRounds[round],selects=[...document.querySelectorAll('#quickNeeds select')],chosen=selects.map(x=>x.value),unique=new Set(chosen.filter(Boolean));let matched=0,safe=0,rights=0,complete=0,details=[];
+ q.needs.forEach((n,i)=>{let ids=[...document.querySelectorAll(`[data-need="${i}"]`)].map(x=>x.value).filter(Boolean);if(ids.length===n.count)complete++;let people=ids.map(getN).filter(Boolean);let skillOK=people.length===n.count&&people.every(p=>p.skills.some(k=>n.skill.includes(k)));if(skillOK)matched+=n.count;let sourceSafe=people.every(p=>{let assigned=assignments(p.id);return assigned.every(a=>{const sourceShift=shifts.find(sh=>sh.id===a.id);return !!sourceShift && rosterFor(a.id).length-1>=sourceShift.min;});});if(sourceSafe)safe+=people.length;let rightsOK=people.every(p=>!p.leave.length&&!p.pref.length);if(rightsOK)rights+=people.length;details.push(`${n.unit}：${ids.length}/${n.count} 人，專長${skillOK?'符合':'不足'}`)});
+ let duplicate=chosen.filter(Boolean).length-unique.size;let total=q.needs.reduce((a,n)=>a+n.count,0);let score=Math.round((complete/q.needs.length)*25+(matched/total)*30+(safe/total)*20+(rights/total)*15+(duplicate===0?10:0));if(timeout)score=Math.max(0,score-10);if(duplicate)score=Math.max(0,score-duplicate*15);if(chosen.some(id=>staff.find(x=>x.id===id)?.leave.length))score=Math.max(0,score-15);
+ totalScore+=score;roundScores.push(score);$('eventView').querySelector('.panel').insertAdjacentHTML('beforeend',`<div class="result ${score>=65?'success':'fail'}"><b>${timeout?'時間到，系統依目前配置結算': '調度結果已確認'}｜本關 ${score} 分</b><br>${details.join('<br>')}<br>重複派遣：${duplicate} 人｜專長匹配：${matched}/${total}｜原單位安全檢視：${safe}/${total}<br><small>本關評分：需求完成、專業匹配、原單位安全、休假權益與派遣唯一性。</small></div><div class="toolbar"><button class="primary" id="quickNext">${round===2?'查看最終戰報 →':'下一關 →'}</button></div>`);
+ const submitBtn=$('quickSubmit');if(submitBtn)submitBtn.disabled=true;const nextBtn=$('quickNext');if(nextBtn){nextBtn.disabled=false;nextBtn.onclick=advanceQuickRound;} $('alertbar').classList.remove('alerting');$('alertText').textContent='本關調度已結算，請按「下一關」繼續。';
+}
+function advanceQuickRound(){
+ if(!roundDone || advancing) return;
+ advancing=true;
+ if(roundClock){clearInterval(roundClock);roundClock=null;}
+ // 先更新關卡索引，再於下一個繪製週期建立新關卡，避免舊畫面事件與新畫面競態。
+ round += 1;
+ window.setTimeout(()=>{
+   try {
+     if(round >= quickRounds.length){ finishQuick(); return; }
+     showQuickRound();
+   } catch(err) {
+     advancing=false;
+     console.error('advanceQuickRound failed:',err);
+     const panel=$('eventView') && $('eventView').querySelector('.panel');
+     if(panel){
+       const msg=document.createElement('div');
+       msg.className='result fail';
+       msg.textContent='關卡切換失敗：'+(err && err.message ? err.message : String(err))+'。請重新開始體驗。';
+       panel.appendChild(msg);
+     }
+   }
+ },0);
+}
+function finishQuick(){if(roundClock){clearInterval(roundClock);roundClock=null}if($('eventView'))$('eventView').classList.add('hidden');if($('finalView'))$('finalView').classList.remove('hidden');if($('step2'))$('step2').classList.remove('active');if($('step3'))$('step3').classList.add('active');let avg=Math.round(totalScore/Math.max(1,roundScores.length));let rank=avg>=90?'S':avg>=80?'A':avg>=65?'B':avg>=45?'C':'D';let titles={S:['全院戰情統御者','在有限人力下兼顧專業匹配、單位安全與人員權益，展現優異全局調度能力。'],A:['智慧調度專家','能有效處理多線需求，建議持續強化備援與風險預判。'],B:['穩健守護者','掌握主要調度原則，但仍可提升專業配置及資源平衡。'],C:['潛力指揮官','已具備基本應變概念，需加強多單位優先順序與人力安全評估。'],D:['逆境學習者','面對高壓情境仍完成嘗試，建議重新檢視專業匹配及調度風險。']};$('score').textContent=avg;$('pass').textContent=roundScores.filter(x=>x>=65).length+' / 3';$('finalValid').textContent=validate().valid+' / 6';let a=titles[rank];$('finalText').innerHTML=`<div style="text-align:center"><div style="font-size:14px;color:var(--gold);letter-spacing:2px">RAPID COMMAND｜戰情總結</div><div style="font-size:42px;margin:8px">${rank}</div><div style="font-size:23px;color:var(--mint);font-weight:bold">${a[0]}</div><p>${a[1]}</p></div><hr style="border-color:var(--line)"><b>各關得分</b><p>${roundScores.map((x,i)=>`第 ${i+1} 關：${x} 分`).join('　｜　')}</p><b>管理提醒</b><p>優先處理高風險需求，同時檢視派遣後原單位人力、專業適配及人員休假權益。調度成功不代表整體風險已解除。</p>`;$('alertText').textContent='快速戰情挑戰完成。';}
+function startEvents(){if(validate().errors.length){check();return}$('scheduleView').classList.add('hidden');$('eventView').classList.remove('hidden');$('step1').classList.remove('active');$('step2').classList.add('active');round=0;roundScores=[];totalScore=0;showQuickRound()}
+$('autoBtn').onclick=autoPlan;$('checkBtn').onclick=check;$('clearBtn').onclick=clearPlan;$('startEvents').onclick=startEvents;$('confirm').onclick=()=>{};$('resetPick').onclick=()=>{picked.clear();document.querySelectorAll('[data-pick]').forEach(b=>b.classList.remove('selected'));$('confirm').disabled=true};$('restart').onclick=()=>location.reload();
+init();renderRoster();renderShifts();
+setInterval(()=>{seconds=Math.max(0,seconds-1);$('timer').textContent=`體驗時間 ${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`},1000);
+</script></body></html>
